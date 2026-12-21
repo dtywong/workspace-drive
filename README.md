@@ -23,7 +23,7 @@ Run maintenance with `node outputs/drive/maintain.mjs` and tests with `npm.cmd -
 
 Workspace Drive 係一個喺自己電腦運行、以手機畫面優先設計嘅檔案管理介面。介面使用繁體中文，會顯示工作區所在磁碟嘅真實容量，亦會將上傳檔案儲存喺磁碟。
 
-先安裝 Node.js 24.22 或相容嘅 Node.js 24 版本，喺儲存庫根目錄執行上面兩行指令，然後用同一部電腦開啟 http://127.0.0.1:43127/。Windows 用戶亦可以雙擊 `outputs/drive/啟動雲端硬碟.cmd`。
+先安裝 Node.js 24.22 或相容嘅 Node.js 24 版本，喺儲存庫根目錄執行上面兩行指令，然後用同一部電腦開啟 [http://127.0.0.1:43127/](http://127.0.0.1:43127/)。Windows 用戶亦可以雙擊 `outputs/drive/啟動雲端硬碟.cmd`。
 
 第一次開啟會掃描工作區。你可以上傳檔案、建立資料夾、搜尋、排序、預覽同下載。用量面板可以手動更新。獨立伺服器唔會自動取得訂閱用量，需要另外設定外部 Codex 自動化先可以更新每週用量。
 
