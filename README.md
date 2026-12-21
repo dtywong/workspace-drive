@@ -2,6 +2,16 @@
 
 A local, mobile-first file dashboard with a Traditional Chinese interface. It indexes files in the current workspace, displays real disk capacity, and keeps uploads on disk. The server listens on localhost and is intended for a single user.
 
+## Screenshots / 介面截圖
+
+### Desktop / 桌面版
+
+![Desktop view of the Workspace Drive dashboard](outputs/drive/桌面版.png)
+
+### Mobile / 手機版
+
+<img src="outputs/drive/手機版.png" alt="Mobile view of the Workspace Drive dashboard" width="390">
+
 ## Getting started
 
 Install Node.js 24.22 or a compatible Node.js 24 release. From the repository root, run:
