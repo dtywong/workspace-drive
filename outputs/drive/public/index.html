@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>雲端硬碟</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="preload" href="/fonts/inter/files/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/noto-sans-tc/index.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/interactions.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <a href="/" class="brand"><img src="/mark.svg" alt="" width="42" height="38"><h1>雲端硬碟</h1></a>
+      <div class="sync">
+        <span id="lastSync" class="subtle"></span>
+        <button id="scan" class="btn white"><i data-icon="RefreshCw"></i>重新掃描同步</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="error" role="alert" hidden></div>
+    <div id="scanStatus" class="notice" role="status" hidden>
+      <span id="scanLabel"></span><progress aria-label="匯入進度"></progress>
+    </div>
+    <section class="card overview" aria-label="儲存空間總覽">
+      <img class="cloud" src="/drive.webp" alt="" width="690" height="460">
+      <div class="capacity">
+        <h2>可用容量</h2>
+        <div class="big"><strong id="free">—</strong> <span id="unit"></span></div>
+        <div class="bar" id="spaceBar" aria-label="已用容量"></div>
+        <div class="stats"><span>已用 <b id="disk">—</b></span><strong id="diskPct">—</strong></div>
+      </div>
+      <dl class="details">
+        <div><dt><span class="tile blue"><i data-icon="Cloud"></i></span>雲端硬碟檔案</dt><dd id="filesSize">—</dd></div>
+        <div><dt><span class="tile violet"><i data-icon="Folder"></i></span>檔案與資料夾</dt><dd id="counts">—</dd></div>
+        <div><dt><span class="tile slate"><i data-icon="HardDrive"></i></span>系統及其他</dt><dd id="other">—</dd></div>
+      </dl>
+    </section>
+    <section class="card usage" aria-label="Codex 與 ChatGPT 用量">
+      <div class="quotaIntro">
+        <div class="quotaTitle"><img src="/openai.svg" alt="" width="26" height="26"><h2>Codex &amp; ChatGPT</h2> <span id="plan" class="plan">—</span></div>
+        <div class="subtle" id="lastUsage">最後更新時間　—</div>
+        <button id="manual" class="link"><i data-icon="PencilLine"></i>手動更新</button>
+      </div>
+      <div class="meter weekly">
+        <div class="meterTop"><h3>每週訂閱用量</h3><strong id="weekly">—</strong></div>
+        <div class="bar" id="weeklyBar" aria-label="每週已用"></div>
+        <div class="subtle countdown"><i data-icon="Clock3"></i><span id="countdown">尚無重置時間</span><span id="resetAt"></span></div>
+      </div>
+      <div class="meter extra">
+        <div class="meterTop"><h3>額外 Token <button class="help" id="about" aria-label="額度說明"><i data-icon="Info"></i></button></h3><strong id="extra">—</strong></div>
+        <div class="bar" id="extraBar" aria-label="額外 Token 已用"></div>
+        <div class="subtle" id="remaining">剩餘 —</div>
+      </div>
+    </section>
+    <section aria-label="檔案操作" class="actions">
+      <input type="file" hidden multiple id="picker" aria-label="選擇要上傳的檔案">
+      <button class="btn primary" id="upload"><i data-icon="CloudUpload"></i>上傳檔案</button>
+      <button class="btn secondary" id="new"><i data-icon="FolderPlus"></i>新建資料夾</button>
+      <label class="search"><i data-icon="Search"></i><input id="query" placeholder="搜尋檔案或資料夾" aria-label="搜尋檔案或資料夾" type="search" autocomplete="off"></label>
+    </section>
+    <div id="transfers" class="notice" role="status" hidden>
+      <span></span><progress aria-label="上傳進度" max="100"></progress>
+      <button class="iconBtn" aria-label="停止上傳"><i data-icon="X"></i></button>
+    </div>
+    <section class="browser" aria-label="檔案瀏覽器">
+      <nav id="crumbs" hidden aria-label="目前路徑"></nav>
+      <div class="toolbar">
+        <div class="sectionTitle"><h2 id="title">全部檔案</h2><span id="total" aria-live="polite"></span></div>
+        <div class="tools">
+          <button class="btn white" aria-haspopup="true" id="sort"><i data-icon="ArrowUpDown"></i>排序</button>
+          <div class="switch" role="group" aria-label="檢視方式">
+            <button class="iconBtn" aria-label="清單檢視" title="清單檢視" id="list"><i data-icon="List"></i></button>
+            <button class="iconBtn" aria-label="格狀檢視" title="格狀檢視" id="grid"><i data-icon="LayoutGrid"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="items" class="grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <div id="drop" hidden><i data-icon="CloudUpload"></i><b>放開以上傳檔案</b></div>
+  <div id="popup" hidden></div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modalhead"><h2 id="modalTitle"></h2><button class="iconBtn" aria-label="關閉"><i data-icon="X"></i></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <div role="status" id="toast" hidden></div>
+  <noscript>請啟用 JavaScript 來使用雲端硬碟。</noscript>
+</body>
+</html>

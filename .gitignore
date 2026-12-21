@@ -1,0 +1,11 @@
+*
+!README.md
+!.gitignore
+!outputs/
+outputs/*
+!outputs/drive/
+!outputs/drive/**
+outputs/drive/node_modules/
+outputs/drive/*.png
+outputs/drive/test/api-*/
+.drive-data/
